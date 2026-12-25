@@ -1,0 +1,29 @@
+{
+    "name": "local",
+    "label": "本地开发环境",
+    "services": {
+        "admin": "http://127.0.0.1:5173/",
+        "adminApi": "http://127.0.0.1:8081/",
+        "h5": "http://127.0.0.1:3003/",
+        "api": "http://127.0.0.1:8082/",
+        "seller": "http://127.0.0.1:3001/",
+        "pc": "http://127.0.0.1:3000/"
+    },
+    "accounts": {
+        "buyer": {
+            "username": "TODO_BUYER_USERNAME",
+            "password": "TODO_BUYER_PASSWORD"
+        },
+        "admin": {
+            "username": "TODO_ADMIN_USERNAME",
+            "password": "TODO_ADMIN_PASSWORD"
+        },
+        "seller": {
+            "username": "TODO_SELLER_USERNAME",
+            "password": "TODO_SELLER_PASSWORD"
+        }
+    },
+    "timeoutScale": 1,
+    "allowDestructiveData": true,
+    "notes": "模板示例端口，接入时改成项目各端真实本地地址；base 一律以斜杠结尾。账号改成真实测试账号，不要提交生产凭据。"
+}

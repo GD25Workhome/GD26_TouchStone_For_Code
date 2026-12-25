@@ -1,0 +1,13 @@
+{
+  "name": "playwright-e2e-kit",
+  "version": "1.0.0",
+  "description": "AI 指挥 Playwright 回归测试的可安装基座：斜杠命令 + 三个测试子智能体 + 体检闸门 + tests 工程模板",
+  "installTarget": "~/.config/opencode",
+  "entries": {
+    "commands": "kit/commands",
+    "prompts": "kit/prompts",
+    "scripts": "kit/scripts",
+    "templates": "kit/templates",
+    "agents": "kit/agents.jsonc"
+  }
+}

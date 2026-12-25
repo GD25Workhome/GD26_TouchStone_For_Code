@@ -1,0 +1,95 @@
+// playwright-e2e-kit 子智能体定义片段（唯一真源在本文件，安装时合并进全局配置）。
+// 合并目标：~/.config/opencode/opencode.jsonc（或 opencode.json）的 "agent" 块。
+// 三个角色：测试计划制定 / 测试脚本生成 / 测试自愈；提示词用 {file:prompts/...}
+// 相对全局配置目录解析，安装器会把 prompts/ 一并复制到 ~/.config/opencode/prompts/。
+// 注意：这里不写 "model" 字段——沿用你会话默认模型；需要给某个角色固定模型时，
+// 安装后在你自己的全局配置里给该角色加 "model": "<providerID/modelID>"（本地覆盖，
+// check-drift 会把它识别为本地覆盖而不是漂移）。
+{
+  "agent": {
+    "playwright-test-generator": {
+      "description": "当你需要用 Playwright 创建自动化浏览器测试时使用此智能体",
+      "mode": "subagent",
+      "prompt": "{file:prompts/playwright-test-generator.md}",
+      "tools": {
+        "ls": true,
+        "glob": true,
+        "grep": true,
+        "read": true,
+        "playwright-test*browser_click": true,
+        "playwright-test*browser_drag": true,
+        "playwright-test*browser_evaluate": true,
+        "playwright-test*browser_file_upload": true,
+        "playwright-test*browser_handle_dialog": true,
+        "playwright-test*browser_hover": true,
+        "playwright-test*browser_navigate": true,
+        "playwright-test*browser_press_key": true,
+        "playwright-test*browser_select_option": true,
+        "playwright-test*browser_snapshot": true,
+        "playwright-test*browser_type": true,
+        "playwright-test*browser_verify_element_visible": true,
+        "playwright-test*browser_verify_list_visible": true,
+        "playwright-test*browser_verify_text_visible": true,
+        "playwright-test*browser_verify_value": true,
+        "playwright-test*browser_wait_for": true,
+        "playwright-test*generator_read_log": true,
+        "playwright-test*generator_setup_page": true,
+        "playwright-test*generator_write_test": true
+      }
+    },
+    "playwright-test-healer": {
+      "description": "当你需要调试并修复失败的 Playwright 测试时使用此智能体",
+      "mode": "subagent",
+      "prompt": "{file:prompts/playwright-test-healer.md}",
+      "tools": {
+        "ls": true,
+        "glob": true,
+        "grep": true,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "playwright-test*browser_console_messages": true,
+        "playwright-test*browser_evaluate": true,
+        "playwright-test*browser_generate_locator": true,
+        "playwright-test*browser_network_request": true,
+        "playwright-test*browser_network_requests": true,
+        "playwright-test*browser_snapshot": true,
+        "playwright-test*test_debug": true,
+        "playwright-test*test_list": true,
+        "playwright-test*test_run": true
+      }
+    },
+    "playwright-test-planner": {
+      "description": "当你需要为 Web 应用或网站编写全面的测试计划时使用此智能体",
+      "mode": "subagent",
+      "prompt": "{file:prompts/playwright-test-planner.md}",
+      "tools": {
+        "ls": true,
+        "glob": true,
+        "grep": true,
+        "read": true,
+        "playwright-test*browser_click": true,
+        "playwright-test*browser_close": true,
+        "playwright-test*browser_console_messages": true,
+        "playwright-test*browser_drag": true,
+        "playwright-test*browser_evaluate": true,
+        "playwright-test*browser_file_upload": true,
+        "playwright-test*browser_handle_dialog": true,
+        "playwright-test*browser_hover": true,
+        "playwright-test*browser_navigate": true,
+        "playwright-test*browser_navigate_back": true,
+        "playwright-test*browser_network_request": true,
+        "playwright-test*browser_network_requests": true,
+        "playwright-test*browser_press_key": true,
+        "playwright-test*browser_run_code_unsafe": true,
+        "playwright-test*browser_select_option": true,
+        "playwright-test*browser_snapshot": true,
+        "playwright-test*browser_take_screenshot": true,
+        "playwright-test*browser_type": true,
+        "playwright-test*browser_wait_for": true,
+        "playwright-test*planner_setup_page": true,
+        "playwright-test*planner_save_plan": true
+      }
+    }
+  }
+}
